@@ -752,6 +752,8 @@
     }
     .sw-name { font-family: var(--display); font-weight: 800; font-size: 1.05rem; }
     .sw-meta { grid-column: 1; font-size: 0.8rem; color: var(--gray); }
+    .sw-link { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(200,242,58,0.4); }
+    .sw-link:hover { border-bottom-color: var(--accent); }
     .sw-num { grid-column: 2; grid-row: 1 / span 2; align-self: start; font-family: var(--display); font-weight: 800; font-size: 0.8rem; color: var(--accent); }
 
     .sw-end { flex: 0 0 min(82vw, 420px); scroll-snap-align: start; }
@@ -1383,43 +1385,49 @@
         <p class="section-label">Design work</p>
         <h2 class="sw-title" id="swTitle">A glimpse of <span class="dim">what I've designed.</span></h2>
         <p class="sw-sub">Product, web and brand work across Web3, travel, fintech and gaming. Click any piece to enlarge it.</p>
-        <p class="sw-count">06 selected pieces</p>
+        <p class="sw-count">07 selected pieces</p>
       </div>
+      <figure class="sw-card">
+        <button class="sw-media" data-src="pateto_full.webp" data-label="Pateto Gaming, Community Website" aria-label="Enlarge Pateto Gaming">
+          <img src="pateto_thumb.webp" alt="Pateto Gaming homepage with the potato mascot, purple and lime branding and a Join the Discord button" loading="lazy" />
+        </button>
+        <figcaption><span class="sw-name">Pateto Gaming</span><span class="sw-meta">Gaming community website · <a class="sw-link" href="https://www.patetogaming.com/" target="_blank" rel="noopener">Visit live site ↗</a></span><span class="sw-num">01</span></figcaption>
+      </figure>
       <figure class="sw-card">
         <button class="sw-media" data-src="sukuri_thumb.webp" data-label="Sukuri Protocol, Dashboard UI" aria-label="Enlarge Sukuri Protocol">
           <img src="sukuri_thumb.webp" alt="Sukuri Protocol dashboard" loading="lazy" />
         </button>
-        <figcaption><span class="sw-name">Sukuri Protocol</span><span class="sw-meta">Web3 SaaS dashboard · sole designer</span><span class="sw-num">01</span></figcaption>
+        <figcaption><span class="sw-name">Sukuri Protocol</span><span class="sw-meta">Web3 SaaS dashboard · sole designer</span><span class="sw-num">02</span></figcaption>
       </figure>
       <figure class="sw-card">
         <button class="sw-media" data-src="weivsync_thumb.webp" data-label="WeivSync, Travel App Onboarding" aria-label="Enlarge WeivSync">
           <img src="weivsync_thumb.webp" alt="WeivSync onboarding screens" loading="lazy" />
         </button>
-        <figcaption><span class="sw-name">WeivSync</span><span class="sw-meta">Travel app · onboarding flow</span><span class="sw-num">02</span></figcaption>
+        <figcaption><span class="sw-name">WeivSync</span><span class="sw-meta">Travel app · onboarding flow</span><span class="sw-num">03</span></figcaption>
       </figure>
       <figure class="sw-card">
         <button class="sw-media" data-src="purrcoin_thumb.webp" data-label="Purrcoin, Web3 Landing Page" aria-label="Enlarge Purrcoin ($PURR)">
           <img src="purrcoin_thumb.webp" alt="Purrcoin landing page" loading="lazy" />
         </button>
-        <figcaption><span class="sw-name">Purrcoin ($PURR)</span><span class="sw-meta">Web3 landing page</span><span class="sw-num">03</span></figcaption>
+        <figcaption><span class="sw-name">Purrcoin ($PURR)</span><span class="sw-meta">Web3 landing page</span><span class="sw-num">04</span></figcaption>
       </figure>
       <figure class="sw-card">
         <button class="sw-media center" data-src="xnaira_thumb.webp" data-label="XNaira, Crypto Exchange" aria-label="Enlarge XNaira">
           <img src="xnaira_thumb.webp" alt="XNaira landing page" loading="lazy" />
         </button>
-        <figcaption><span class="sw-name">XNaira</span><span class="sw-meta">Crypto &amp; gift card exchange</span><span class="sw-num">04</span></figcaption>
+        <figcaption><span class="sw-name">XNaira</span><span class="sw-meta">Crypto &amp; gift card exchange</span><span class="sw-num">05</span></figcaption>
       </figure>
       <figure class="sw-card">
         <button class="sw-media" data-src="ronke_thumb.webp" data-label="Ronke Rice Farmers, Web3 Game UI" aria-label="Enlarge Ronke Rice Farmers">
           <img src="ronke_thumb.webp" alt="Ronke Rice Farmers game interface" loading="lazy" />
         </button>
-        <figcaption><span class="sw-name">Ronke Rice Farmers</span><span class="sw-meta">Web3 game UI</span><span class="sw-num">05</span></figcaption>
+        <figcaption><span class="sw-name">Ronke Rice Farmers</span><span class="sw-meta">Web3 game UI</span><span class="sw-num">06</span></figcaption>
       </figure>
       <figure class="sw-card">
         <button class="sw-media center" data-src="logofolio_thumb.webp" data-label="Logofolio, Selected Brand Identities" aria-label="Enlarge Logofolio">
           <img src="logofolio_thumb.webp" alt="Grid of logos designed for client brands" loading="lazy" />
         </button>
-        <figcaption><span class="sw-name">Logofolio</span><span class="sw-meta">Selected brand identities</span><span class="sw-num">06</span></figcaption>
+        <figcaption><span class="sw-name">Logofolio</span><span class="sw-meta">Selected brand identities</span><span class="sw-num">07</span></figcaption>
       </figure>
       <div class="sw-end">
         <p>More case studies live on Behance.</p>
