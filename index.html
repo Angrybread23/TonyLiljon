@@ -1132,6 +1132,95 @@
       .flyer-trail span:nth-child(3) { width: 16px; top: 8px; }
     }
 
+    /* ─── GLOSS (Webild-inspired): glass frames, glossy rims, bevelled buttons ─── */
+    :root {
+      --ease: cubic-bezier(0.4, 0, 0.2, 1);
+      --glass: linear-gradient(180deg, rgba(255,255,255,0.075) 0%, rgba(255,255,255,0.02) 38%, rgba(255,255,255,0.012) 100%), #141414;
+      --glass-ring: 0 0 0 1px rgba(255,255,255,0.085), inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -1px 0 rgba(0,0,0,0.35), 0 2px 4px rgba(0,0,0,0.35), 0 18px 40px -18px rgba(0,0,0,0.75);
+      --glass-ring-hover: 0 0 0 1px rgba(200,242,58,0.45), inset 0 1px 0 rgba(255,255,255,0.2), inset 0 -1px 0 rgba(0,0,0,0.35), 0 2px 4px rgba(0,0,0,0.35), 0 24px 50px -20px rgba(0,0,0,0.85), 0 0 40px -12px rgba(200,242,58,0.25);
+    }
+    /* Glass cards: frame, glossy top rim and corner, sheen sweep on hover */
+    .pillar, .build, .combo, .about-card, .xf-item, .figma-frame-wrap, .deck-card, .sw-card {
+      background: var(--glass);
+      border-color: transparent;
+      box-shadow: var(--glass-ring);
+      border-radius: 16px;
+    }
+    /* the hero deck cards keep their own absolute position and shuffle transition */
+    .pillar, .build, .combo, .about-card, .xf-item, .figma-frame-wrap, .sw-card { position: relative; }
+    .pillar, .build, .combo, .about-card, .xf-item, .figma-frame-wrap { transition: box-shadow 0.35s var(--ease), translate 0.35s var(--ease), border-color 0.3s; }
+    .pillar, .build, .combo, .about-card, .xf-item, .figma-frame-wrap { overflow: hidden; }
+    .pillar::before, .build::before, .combo::before, .about-card::before, .xf-item::before, .figma-frame-wrap::before, .deck-card::before, .sw-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(140% 90% at 0% 0%, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0) 42%),
+        radial-gradient(90% 60% at 100% 0%, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 40%);
+    }
+    .pillar::after, .build::after, .about-card::after, .figma-frame-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.07) 48%, rgba(255,255,255,0) 60%);
+      transform: translateX(-120%);
+      transition: transform 0.9s var(--ease);
+    }
+    .pillar:hover::after, .build:hover::after, .about-card:hover::after, .figma-frame-wrap:hover::after { transform: translateX(120%); }
+    .pillar:hover, .build:hover, .about-card:hover { box-shadow: var(--glass-ring-hover); border-color: transparent; transform: none; translate: 0 -4px; }
+    .xf-item.current { box-shadow: 0 0 0 1px rgba(200,242,58,0.4), inset 0 1px 0 rgba(255,255,255,0.16), 0 18px 40px -18px rgba(0,0,0,0.75); }
+    .combo { border-left: 0; box-shadow: var(--glass-ring), inset 2px 0 0 var(--accent); }
+
+    /* Framed media: image sits inside the glass frame with its own radius, caption inside the frame */
+    .build { padding: 7px; }
+    .build-visual { border-radius: 11px; border-bottom: 0; }
+    .build-body { padding: 1.1rem 0.85rem 0.9rem; }
+    .sw-card { padding: 7px 7px 4px; }
+    .sw-media { border: 0; border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); }
+    .sw-card figcaption { border-top: 0; margin-top: 0; padding: 0.8rem 0.5rem 0.6rem; }
+    .figma-frame-wrap { padding: 7px; }
+    .figma-frame-wrap iframe { border-radius: 11px; }
+    .figma-label { border-top: 0; padding: 0.8rem 0.6rem 0.4rem; }
+
+    /* Hero: the three cards become a stack of glossy frames */
+    .deck-card { padding: 8px 8px 0; overflow: visible; }
+    .deck-card img { border-radius: 11px; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05); }
+    .deck-card figcaption { background: none; border-top: 0; padding: 0.7rem 0.4rem 0.75rem; }
+    .deck-card.pos-0 { box-shadow: 0 0 0 1px rgba(200,242,58,0.5), inset 0 1px 0 rgba(255,255,255,0.18), 0 30px 70px -20px rgba(0,0,0,0.85), 0 0 50px -14px rgba(200,242,58,0.3); border-color: transparent; }
+
+    /* Buttons: bevelled, glossy, press down on click */
+    .btn-primary, .nav-cta, .build-link, .figma-tab[aria-selected="true"] {
+      background: linear-gradient(180deg, #dcff66 0%, #c8f23a 52%, #b6dd2b 100%);
+      color: #0b0b0b;
+      border-color: transparent;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), inset 0 -2px 0 rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.35), 0 2px 3px rgba(0,0,0,0.4), 0 10px 22px -8px rgba(200,242,58,0.45);
+      transition: filter 0.3s ease-out, translate 0.2s var(--ease), box-shadow 0.25s var(--ease), opacity 0.2s;
+    }
+    .btn-ghost, .contact-link, .hero-social a, .xf-skip, .more-work a, .figma-tab, .nav-toggle, .carousel-btn {
+      background: linear-gradient(180deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 100%), rgba(16,16,16,0.7);
+      border-color: transparent;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 -1px 0 rgba(0,0,0,0.4), 0 2px 3px rgba(0,0,0,0.35), 0 8px 18px -8px rgba(0,0,0,0.6);
+      transition: filter 0.3s ease-out, translate 0.2s var(--ease), box-shadow 0.25s var(--ease), color 0.25s;
+    }
+    .btn-primary:hover, .nav-cta:hover, .build-link:hover { opacity: 1; filter: brightness(1.07) saturate(1.05); translate: 0 -2px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), inset 0 -2px 0 rgba(0,0,0,0.14), 0 0 0 1px rgba(0,0,0,0.35), 0 4px 6px rgba(0,0,0,0.35), 0 16px 30px -8px rgba(200,242,58,0.55); }
+    .btn-ghost:hover, .contact-link:hover, .hero-social a:hover, .xf-skip:hover, .more-work a:hover, .figma-tab:hover, .carousel-btn:hover {
+      background: linear-gradient(180deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.04) 100%), rgba(16,16,16,0.75);
+      border-color: transparent;
+      translate: 0 -2px;
+      box-shadow: 0 0 0 1px rgba(200,242,58,0.55), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 -1px 0 rgba(0,0,0,0.4), 0 4px 6px rgba(0,0,0,0.35), 0 14px 26px -10px rgba(0,0,0,0.7);
+    }
+    .btn-primary:active, .nav-cta:active, .build-link:active, .btn-ghost:active, .contact-link:active, .hero-social a:active, .xf-skip:active, .more-work a:active, .figma-tab:active {
+      translate: 0 1px;
+      filter: brightness(0.96);
+      transition-duration: 0.08s;
+    }
+    .btn-primary:active, .nav-cta:active, .build-link:active { box-shadow: inset 0 2px 4px rgba(0,0,0,0.25), 0 0 0 1px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.4); }
+
     /* ─── ACCESSIBILITY / MISC ─── */
     a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     @media (prefers-reduced-motion: reduce) {
