@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anthony Littlejohn — Design Engineer, Product Strategy &amp; Ops</title>
-  <meta name="description" content="Anthony Littlejohn designs products, builds them with vibe coding and AI tools, and runs the product strategy and operations that get them shipped. 10+ years across Web3, gaming, SaaS and B2B." />
+  <title>Anthony Littlejohn — Senior Product Designer &amp; Design Engineer</title>
+  <meta name="description" content="Senior product designer and design engineer with 10+ years designing and shipping web products, landing pages and app interfaces. Co-founder and CPO of SweatsApp." />
   <meta name="theme-color" content="#0d0d0d" />
     <meta property="og:type" content="website" />
-  <meta property="og:title" content="Anthony Littlejohn — Design Engineer" />
-  <meta property="og:description" content="I design it, build it and ship it. Design engineering, product strategy and ops." />
+  <meta property="og:title" content="Anthony Littlejohn — Senior Product Designer &amp; Design Engineer" />
+  <meta property="og:description" content="Senior product designer and design engineer with 10+ years designing and shipping web products, landing pages and app interfaces. Co-founder and CPO of SweatsApp." />
   <meta property="og:url" content="https://tonyliljon.xyz/" />
   <meta property="og:image" content="https://tonyliljon.xyz/hero_bg.webp" />
   <link rel="canonical" href="https://tonyliljon.xyz/" />
@@ -224,7 +224,7 @@
       font-family: var(--display);
       font-weight: 800;
       text-transform: uppercase;
-      font-size: clamp(2.8rem, 7.6vw, 6.8rem);
+      font-size: clamp(2.2rem, 4.5vw, 4.4rem);
       line-height: 0.95;
       letter-spacing: -0.03em;
       margin-bottom: 1.25rem;
@@ -232,6 +232,7 @@
     .hero h1 .line {
       display: block;
       overflow: hidden;
+      padding-bottom: 0.06em;
     }
     .hero h1 .line > span {
       display: block;
@@ -240,6 +241,7 @@
     }
     .hero h1 .line:nth-child(1) > span { animation-delay: 0.15s; }
     .hero h1 .line:nth-child(2) > span { animation-delay: 0.27s; }
+    .hero h1 .line:nth-child(3) > span { animation-delay: 0.39s; }
     @keyframes lineUp { to { transform: translateY(0); } }
     .hero h1 .highlight { color: var(--accent); }
 
@@ -258,7 +260,7 @@
     .hero-desc {
       font-size: 1.02rem;
       color: var(--gray);
-      max-width: 540px;
+      max-width: 580px;
       line-height: 1.7;
       margin-bottom: 2.25rem;
       font-weight: 300;
@@ -430,7 +432,7 @@
       .hero { align-items: center; padding-top: 6.5rem; }
       .hero-layout { grid-template-columns: 1fr; }
       .hero-visual { display: none; }
-      .hero h1 { font-size: clamp(2.8rem, 13vw, 4.4rem); }
+      .hero h1 { font-size: clamp(1.9rem, 9vw, 3.4rem); }
     }
 
     /* ─── MARQUEE ─── */
@@ -630,8 +632,9 @@
       transition: opacity 0.2s, gap 0.25s;
     }
     .build-link:hover { opacity: 0.85; gap: 0.65rem; }
-    @media (max-width: 1000px) {
-      .builds { grid-template-columns: 1fr 1fr; }
+    .builds { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 1400px) {
+      .builds { grid-template-columns: repeat(4, 1fr); }
     }
     @media (max-width: 680px) {
       .builds { grid-template-columns: 1fr; }
@@ -911,6 +914,12 @@
     .xf-role { font-size: 0.85rem; color: var(--gray); margin-bottom: 0.75rem; }
     .xf-note { font-size: 0.88rem; line-height: 1.6; }
     .xf-note strong { color: var(--accent); font-weight: 600; }
+    .xf-points { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .xf-points li { position: relative; padding-left: 0.95rem; font-size: 0.84rem; line-height: 1.55; }
+    .xf-points li::before { content: ''; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+    .xf-points strong { color: var(--ink); font-weight: 600; }
+    .xf-item a { white-space: nowrap; color: var(--accent); text-decoration: underline; text-decoration-color: rgba(200,242,58,0.4); text-underline-offset: 3px; transition: text-decoration-color 0.2s; }
+    .xf-item a:hover { text-decoration-color: var(--accent); }
     .xf-progress { display: none; }
 
     .xf--pinned { padding: 0; }
@@ -937,6 +946,7 @@
       will-change: transform, opacity;
       box-shadow: 0 30px 70px rgba(0,0,0,0.55);
     }
+    .xf--pinned .xf-item.xf-wide { width: clamp(300px, 33vw, 480px); }
     .xf--pinned .xf-progress {
       display: flex;
       position: absolute;
@@ -1256,8 +1266,8 @@
 <nav id="nav" aria-label="Main">
   <a href="#" class="nav-logo">TonyLiljon.</a>
   <ul class="nav-links" id="navLinks">
+    <li><a href="#built">Live products</a></li>
     <li><a href="#services">What I do</a></li>
-    <li><a href="#built">Built</a></li>
     <li><a href="#design">Design</a></li>
     <li><a href="#figma">Figma</a></li>
     <li><a href="#experience">Experience</a></li>
@@ -1280,17 +1290,18 @@
     <div class="hero-inner">
       <div class="hero-badge">
         <span></span>
-        Open to roles &amp; consulting · Remote / Relocation
+        Open to roles &amp; consulting · Lagos, Nigeria (remote)
       </div>
       <h1>
-        <span class="line"><span>Design</span></span>
-        <span class="line"><span class="highlight">Engineer.</span></span>
+        <span class="line"><span>Senior Product</span></span>
+        <span class="line"><span>Designer &amp;</span></span>
+        <span class="line"><span class="highlight">Design Engineer.</span></span>
       </h1>
-      <p class="hero-kicker"><span class="plus">+</span>Product Strategy &amp; Ops</p>
+      <p class="hero-kicker"><span class="plus">+</span>Co-Founder &amp; CPO, SweatsApp</p>
       <p class="hero-desc">
-        I take products <strong>from idea to live</strong>: shaping the strategy, designing the experience,
-        and building it myself with vibe coding and AI tools. 10+ years across Web3, gaming, SaaS and B2B,
-        with <strong>hands-on operations experience</strong> behind every build.
+        Senior product designer and design engineer with <strong>10+ years</strong> designing and shipping web products,
+        landing pages and app interfaces for startups and product teams. I design in Figma, then build and ship the result
+        in React/Next.js. <strong>Co-founder and CPO of SweatsApp.</strong>
       </p>
       <div class="hero-actions">
         <a href="#built" class="btn-primary" data-magnetic>See what I've built</a>
@@ -1358,6 +1369,82 @@
 </div>
 
 <!-- ── WHAT I DO ── -->
+<!-- ── BUILT & LIVE ── -->
+<section id="built">
+  <p class="section-label">Live products</p>
+  <h2 class="section-title" data-reveal>Things I've built <span class="dim">that people use.</span></h2>
+  <p class="section-intro" data-reveal>Live products I designed and built end to end, with AI as my pair programmer, plus SweatsApp, the fitness platform I'm co-founding. Click through and try them.</p>
+
+  <div class="builds" data-reveal>
+
+    <!-- 1. Ronke Score -->
+    <article class="build">
+      <div class="build-visual">
+        <span class="build-status">Live</span>
+        <img src="ronkescore_thumb.webp" alt="Ronke Score card showing a holder score, rank, percentile and holding breakdown" loading="lazy" style="object-fit:contain; object-position:center; background:#0b1d2e;" />
+      </div>
+      <div class="build-body">
+        <p class="build-category">Social · Web app</p>
+        <h3 class="build-title">Ronke Score</h3>
+        <p class="build-desc">A web app that turns X (Twitter) data into a scored, shareable profile card. Designed and built end to end, with server-rendered PNG cards on Next.js.</p>
+        <p class="build-proof">Used by hundreds of people.</p>
+        <div class="build-actions">
+          <a class="build-link" href="https://ronke-score.vercel.app/" target="_blank" rel="noopener">Open Ronke Score →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Trade Tracker -->
+    <article class="build">
+      <div class="build-visual">
+        <span class="build-status">Live</span>
+        <img src="tradetracker_thumb.webp" alt="Trade Tracker screener showing market regime, watchlist performance and scored tokens" loading="lazy" />
+      </div>
+      <div class="build-body">
+        <p class="build-category">Trading · Web app</p>
+        <h3 class="build-title">Trade Tracker</h3>
+        <p class="build-desc">A trading-call tracker that logs calls by date so users can see which callers are accurate. Designed and built end to end.</p>
+        <div class="build-actions">
+          <a class="build-link" href="https://trade-tracker-tawny-eta.vercel.app/" target="_blank" rel="noopener">Open Trade Tracker →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Axie Clash -->
+    <article class="build">
+      <div class="build-visual">
+        <span class="build-status">Playable</span>
+        <img src="axieclash_thumb.webp" alt="Axie Clash game showing an isometric base with buildings and a tutorial prompt" loading="lazy" style="object-position:center;" />
+      </div>
+      <div class="build-body">
+        <p class="build-category">Gaming · Browser</p>
+        <h3 class="build-title">Axie Clash</h3>
+        <p class="build-desc">A playable browser game demo, live on the web, designed and built end to end, from game feel and UI to the code.</p>
+        <div class="build-actions">
+          <a class="build-link" href="https://axie-clash.vercel.app/" target="_blank" rel="noopener">Play Axie Clash →</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4. SweatsApp -->
+    <article class="build">
+      <div class="build-visual">
+        <span class="build-status">Pre-launch</span>
+        <img src="sweatsapp_thumb.webp" alt="SweatsApp homepage: Your fitness, designed around you, with a join the waitlist form" loading="lazy" style="object-position:center;" />
+      </div>
+      <div class="build-body">
+        <p class="build-category">Fitness · Mobile &amp; web</p>
+        <h3 class="build-title">SweatsApp</h3>
+        <p class="build-desc">Pre-launch fitness platform, co-founder and CPO.</p>
+        <div class="build-actions">
+          <a class="build-link" href="https://www.sweats.app" target="_blank" rel="noopener">Visit SweatsApp →</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
 <section id="services">
   <p class="section-label">What I do</p>
   <h2 class="section-title" data-reveal>Design it. Build it. <span class="dim">Run it.</span></h2>
@@ -1402,66 +1489,6 @@
       <li><span>03</span><div><strong>Business context</strong>Product decisions grounded in how the business actually runs.</div></li>
       <li><span>04</span><div><strong>Easier collaboration</strong>I speak the language of strategy, design, engineering and ops.</div></li>
     </ol>
-  </div>
-</section>
-
-<!-- ── BUILT & LIVE ── -->
-<section id="built">
-  <p class="section-label">Built &amp; live</p>
-  <h2 class="section-title" data-reveal>Things I've built <span class="dim">that people use.</span></h2>
-  <p class="section-intro" data-reveal>Live products I designed and built end to end, with AI as my pair programmer. Click through and try them.</p>
-
-  <div class="builds" data-reveal>
-
-    <!-- 1. Trade Tracker -->
-    <article class="build">
-      <div class="build-visual">
-        <span class="build-status">Live</span>
-        <img src="tradetracker_thumb.webp" alt="Trade Tracker screener showing market regime, watchlist performance and scored tokens" loading="lazy" />
-      </div>
-      <div class="build-body">
-        <p class="build-category">Trading · Web app</p>
-        <h3 class="build-title">Trade Tracker</h3>
-        <p class="build-desc">A trading bot and tracker that logs trading calls by date, so traders can see which callers are actually right and act on better information.</p>
-        <div class="build-actions">
-          <a class="build-link" href="https://trade-tracker-tawny-eta.vercel.app/" target="_blank" rel="noopener">Open Trade Tracker →</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- 2. Ronke Score -->
-    <article class="build">
-      <div class="build-visual">
-        <span class="build-status">Live</span>
-        <img src="ronkescore_thumb.webp" alt="Ronke Score card showing a holder score, rank, percentile and holding breakdown" loading="lazy" style="object-fit:contain; object-position:center; background:#0b1d2e;" />
-      </div>
-      <div class="build-body">
-        <p class="build-category">Social · API integration</p>
-        <h3 class="build-title">Ronke Score</h3>
-        <p class="build-desc">Pulls a user's data from the X (Twitter) API and turns it into a scored, shareable card people post to show off their profile.</p>
-        <p class="build-proof">Used by hundreds of people on X.</p>
-        <div class="build-actions">
-          <a class="build-link" href="https://ronke-score.vercel.app/" target="_blank" rel="noopener">Open Ronke Score →</a>
-        </div>
-      </div>
-    </article>
-
-    <!-- 3. Axie Clash -->
-    <article class="build">
-      <div class="build-visual">
-        <span class="build-status">Playable</span>
-        <img src="axieclash_thumb.webp" alt="Axie Clash game showing an isometric base with buildings and a tutorial prompt" loading="lazy" style="object-position:center;" />
-      </div>
-      <div class="build-body">
-        <p class="build-category">Gaming · Browser</p>
-        <h3 class="build-title">Axie Clash</h3>
-        <p class="build-desc">A playable browser game demo, live on the web, designed and built end to end, from game feel and UI to the code.</p>
-        <div class="build-actions">
-          <a class="build-link" href="https://axie-clash.vercel.app/" target="_blank" rel="noopener">Play Axie Clash →</a>
-        </div>
-      </div>
-    </article>
-
   </div>
 </section>
 
@@ -1609,53 +1636,60 @@
       <p class="xf-meta">10+ years · 8 chapters · Full details on my résumé, available on request.</p>
     </div>
     <ol class="xf-list">
-    <li class="xf-item current">
-      <p class="xf-year">Current</p>
+    <li class="xf-item current xf-wide">
+      <p class="xf-year">Present</p>
       <h3 class="xf-co">Independent</h3>
       <p class="xf-role">Design Engineer &amp; Product Consultant</p>
-      <p class="xf-note">Designing and shipping live apps with AI-assisted code, and helping teams with product strategy and operations.</p>
+      <ul class="xf-points">
+        <li><strong><a href="https://ronke-score.vercel.app/" target="_blank" rel="noopener">Ronke Score</a>:</strong> designed and built, end to end, a web app that turns X (Twitter) data into a scored, shareable profile card, used by hundreds of people. Owned the interface, card layout and typography, a Next.js build with server-rendered PNG cards, and deployment.</li>
+        <li><strong><a href="https://trade-tracker-tawny-eta.vercel.app/" target="_blank" rel="noopener">Trade Tracker</a>:</strong> designed and built, end to end, a trading-call tracker that logs calls by date so users can see which callers are accurate. Designed the data-dense screens, interaction states and hierarchy, then implemented and deployed it.</li>
+      </ul>
     </li>
-    <li class="xf-item current">
-      <p class="xf-year">Apr 2025 – Present</p>
-      <h3 class="xf-co">Ronin Radio</h3>
-      <p class="xf-role">Designer &amp; Operations Lead</p>
-      <p class="xf-note">Built the brand identity from scratch and run day-to-day social and sponsorship operations.</p>
+    <li class="xf-item current xf-wide">
+      <p class="xf-year">Present</p>
+      <h3 class="xf-co"><a href="https://www.sweats.app" target="_blank" rel="noopener">SweatsApp</a></h3>
+      <p class="xf-role">Co-Founder &amp; Chief Product Officer</p>
+      <ul class="xf-points">
+        <li>Designed an early-stage, pre-launch fitness platform for Nigerians, from brainstorming and product definition through wireframes to final UI.</li>
+        <li>Defined the core experience: coach booking, gym discovery, workout and progress tracking, meal plans, a video library and squad challenges, across free and premium tiers.</li>
+        <li>Own overall product direction. Website and waitlist are live ahead of a planned rollout in Lagos, then Abuja.</li>
+      </ul>
     </li>
     <li class="xf-item">
       <p class="xf-year">Sep 2024 – Nov 2025</p>
       <h3 class="xf-co">WeivSync</h3>
       <p class="xf-role">Senior Product Designer (Contract)</p>
-      <p class="xf-note">End-to-end flows and high-fidelity UI for a travel app, from discovery to booking.</p>
+      <p class="xf-note">Designed user flows and high-fidelity interfaces for a travel app, working directly with engineering and product; clear documentation and interactive prototypes shortened review cycles. <a href="https://www.figma.com/design/stUABFrOjOIEIitvI6d6RV/WeivSync?node-id=3-3" target="_blank" rel="noopener">View in Figma ↗</a></p>
     </li>
     <li class="xf-item">
       <p class="xf-year">Aug 2024 – Nov 2025</p>
       <h3 class="xf-co">Bloom Studio</h3>
-      <p class="xf-role">Senior UI/UX Designer (Contract)</p>
-      <p class="xf-note">Made pitches <strong>30–40% more efficient</strong> by rebuilding the deck; designed game UI and landing pages; advised leadership on positioning.</p>
+      <p class="xf-role">Senior UI/UX Designer</p>
+      <p class="xf-note">Led design for a Web3 game studio: UI screens, game guides and investor pitch decks. Advised leadership on positioning and product ideation.</p>
+    </li>
+    <li class="xf-item current">
+      <p class="xf-year">Apr 2025 – Present</p>
+      <h3 class="xf-co">Ronin Radio</h3>
+      <p class="xf-role">Brand Designer &amp; Operations Lead</p>
+      <p class="xf-note">Built the brand identity from scratch, a distinct visual language that supported audience growth. Also run day-to-day social and community operations.</p>
     </li>
     <li class="xf-item">
-      <p class="xf-year">Dec 2022 – Jul 2024</p>
-      <h3 class="xf-co">Freelance</h3>
-      <p class="xf-role">Product Designer &amp; Consultant</p>
-      <p class="xf-note">Product design, branding and consulting projects for clients between full-time roles.</p>
-    </li>
-    <li class="xf-item">
-      <p class="xf-year">Dec 2021 – Nov 2022</p>
+      <p class="xf-year">Sep 2021 – Nov 2022</p>
       <h3 class="xf-co">Sukuri Protocol</h3>
-      <p class="xf-role">Product Designer (Sole Designer)</p>
-      <p class="xf-note">Designed two Web3 SaaS products and their design system; cut design review cycles by <strong>~30%</strong> with interactive prototypes.</p>
+      <p class="xf-role">Product Designer</p>
+      <p class="xf-note">Sole designer on a web app for on-chain subscriptions and business dashboards: wireframes, high-fidelity prototypes and a scalable design system.</p>
     </li>
     <li class="xf-item">
-      <p class="xf-year">2020 – 2021</p>
+      <p class="xf-year">Sep 2020 – Nov 2021</p>
       <h3 class="xf-co">Nestcoin</h3>
       <p class="xf-role">Business Operations Manager</p>
-      <p class="xf-note">Led product strategy, UX research and developer acquisition for a Web3 gaming platform, growing weekly active users.</p>
+      <p class="xf-note">Led product strategy, UX research, user testing and competitive analysis for MVM, a Web3 gaming platform.</p>
     </li>
     <li class="xf-item">
       <p class="xf-year">2015 – Apr 2020</p>
       <h3 class="xf-co">TLjGraphics Studio</h3>
-      <p class="xf-role">Founder, Design &amp; Business Consulting</p>
-      <p class="xf-note">Ran my own studio for 5 years, delivering brand, product and operations work for <strong>100+ businesses</strong>.</p>
+      <p class="xf-role">Founder &amp; Product Designer</p>
+      <p class="xf-note">Grew the studio to <strong>100+</strong> B2B and SaaS clients, building repeatable brand systems, websites and product designs.</p>
     </li>
     </ol>
     <div class="xf-progress"><span id="xfNow" aria-hidden="true">01</span><div class="xf-bar" aria-hidden="true"><span id="xfBar"></span></div><span aria-hidden="true">08</span><a class="xf-skip" href="#about">Skip to About ↓</a></div>
@@ -1679,7 +1713,7 @@
     <div class="about-card">
       <p class="about-card-title">Quick profile</p>
       <div class="about-stat-row"><span>Focus</span><span>Design Engineering, Product Strategy, Ops</span></div>
-      <div class="about-stat-row"><span>Location</span><span>Remote / Relocation</span></div>
+      <div class="about-stat-row"><span>Location</span><span>Lagos, Nigeria (remote)</span></div>
       <div class="about-stat-row"><span>Availability</span><span>Full-time roles &amp; consulting</span></div>
       <div class="about-stat-row"><span>Certifications</span><span>Google UX Design · Google AI · Figma to Webflow</span></div>
     </div>
@@ -1960,7 +1994,14 @@
     }
     if (xf) {
       xf.classList.toggle('xf--pinned', pinned);
-      xfItems.forEach((it, i) => { it.style.transform = ''; it.style.opacity = ''; it.style.setProperty('--lane', LANES[i % LANES.length]); });
+      const stageH = xf.querySelector('.xf-stage').clientHeight || window.innerHeight;
+      xfItems.forEach((it, i) => {
+        it.style.transform = ''; it.style.opacity = ''; it.style.visibility = '';
+        // keep tall cards fully on screen: clamp their top between the nav and the progress bar
+        const want = parseFloat(LANES[i % LANES.length]) / 100 * stageH;
+        const room = stageH - it.offsetHeight - 80;
+        it.style.setProperty('--lane', Math.max(88, Math.min(want, room)) + 'px');
+      });
       xf.style.height = pinned ? (xfItems.length * 26 + 100) + 'vh' : '';
     }
     tick();
@@ -1987,7 +2028,9 @@
         const x = vw + 40 - t * (vw + w + 80);
         const d = DEPTH[i % DEPTH.length];
         const fade = t < 0.08 ? t / 0.08 : t > 0.92 ? (1 - t) / 0.08 : 1;
-        it.style.opacity = (t <= 0 || t >= 1) ? 0 : clamp01(fade) * (0.55 + 0.45 * d);
+        const on = t > 0 && t < 1;
+        it.style.opacity = on ? clamp01(fade) * (0.55 + 0.45 * d) : 0;
+        it.style.visibility = on ? 'visible' : 'hidden'; // off-screen cards stay out of the tab order
         it.style.transform = `translate3d(${x}px, ${Math.sin((t + i) * 3) * 14}px, 0) scale(${d})`;
       });
       const active = Math.min(n, Math.max(1, Math.round(u - W / 2 + 1)));
@@ -2011,6 +2054,7 @@
   window.addEventListener('resize', layout);
   pinMQ.addEventListener('change', layout);
   window.addEventListener('load', layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   layout();
 
   // Page-wide dot particles: small drifting dots on the black background, layered by depth
